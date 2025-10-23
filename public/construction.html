@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Construction — Ithemba Lokwakha</title>
+<link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand"><div class="brand-logo"><img src="/images/logo.png"/></div><div><div class="brand-title">Ithemba Lokwakha Group</div><div style="font-size:12px;color:var(--muted)">Construction & Maintenance</div></div></div>
+      <div class="nav-links"><a class="btn" href="/index.html">Home</a><a class="btn" href="/services.html">Services</a><a class="btn" href="/contact.html">Contact</a></div>
+    </nav>
+    <main style="padding:12px">
+      <h1>Construction Projects</h1>
+      <div class="card">
+        <img src="/images/construction.jpg" alt="construction"/>
+        <p class="lead">We manage renovations, small builds and maintenance with local teams and quality oversight.</p>
+        <h3>Company Details</h3>
+        <p class="lead">Ithemba Lokwakha Group (Pty) Ltd<br/>Registration: 2025/456824/07<br/>Contact: 066 062 7939<br/>Email: bizhubmkg@gmail.com</p>
+        <p><a class="btn-neon" href="/files/Ithemba_Lokwakha_Group_Profile.pdf" download>Download Company Profile</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Request Partnership / Quote</h3>
+        <form id="partnerForm">
+          <input name="name" placeholder="Your name" required/>
+          <input name="phone" placeholder="Phone" required/>
+          <textarea name="notes" placeholder="Project details" rows="4"></textarea>
+          <button class="btn-neon" type="submit">Send Request</button>
+        </form>
+        <div id="presult" style="margin-top:8px;color:rgba(255,255,255,0.7)"></div>
+      </div>
+    </main>
+  </div>
+<script>
+document.getElementById('partnerForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const payload={ customerName:f.get('name'), customerPhone:f.get('phone'), serviceTitle:'Construction Partnership', notes:f.get('notes') };
+  document.getElementById('presult').innerText='Sending...';
+  try {
+    const r = await fetch('/api/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (j && j.success && j.whatsappUrl) {
+      document.getElementById('presult').innerText='Request sent — opening WhatsApp for confirmation.';
+      window.open(j.whatsappUrl, '_blank');
+    } else {
+      document.getElementById('presult').innerText='Request sent — we will contact you.';
+    }
+  } catch(err) {
+    document.getElementById('presult').innerText='Network error — try WhatsApp.';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Support Mokgoba — Invest & Donate</title>
+<link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="container">
+<nav class="nav"><div class="brand"><div class="brand-logo"><img src="/images/logo.png"/></div><div><div class="brand-title">Support Our Growth</div><div style="font-size:12px;color:var(--muted)">Help us empower local communities</div></div></div><div class="nav-links"><a class="btn" href="/index.html">Home</a><a class="btn" href="/profiles.html">Profiles</a><a class="btn" href="/contact.html">Contact</a></div></nav>
+<main style="padding:12px">
+  <h1>Invest / Donate</h1>
+  <div class="card">
+    <p class="lead">Mokgoba Biz Hub pledges <strong>5% of all income</strong> to charities and under-privileged communities in South Africa.</p>
+    <h3>How to contribute</h3>
+    <div class="card"><strong>Bank (EFT)</strong>
+      <p class="lead">Account Name: ITHEMBA LOKWAKHA GROUP (PTY) LTD<br/>Account Number: 63160010442<br/>Branch Code: 252605<br/>Bank: First National Bank<br/>SWIFT: FIRNZAJJ<br/>Reference: YourName/Organisation</p>
+    </div>
+    <div class="card"><strong>Other methods</strong><p class="lead">CashSend or in-person at our office (contact for hours).</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Make a contribution</h3>
+    <form id="donateForm">
+      <input name="name" placeholder="Full name / Org" required/>
+      <input name="email" placeholder="Email (we'll send confirmation)"/>
+      <input name="phone" placeholder="Phone / WhatsApp"/>
+      <select name="serviceArea" required>
+        <option value="Internet & Cafe">Internet Cafe & Printing</option>
+        <option value="Design & Branding">Design & Branding</option>
+        <option value="Construction">Construction & Infrastructure</option>
+        <option value="Education & Skills">Education & Skills Development</option>
+        <option value="Community Outreach">Community Outreach</option>
+      </select>
+      <input name="amount" type="number" placeholder="Amount (ZAR)" required/>
+      <select name="method" required>
+        <option>Bank EFT</option>
+        <option>CashSend</option>
+        <option>Cash (In-person)</option>
+      </select>
+      <button class="btn-neon" type="submit">Contribute</button>
+    </form>
+    <div id="donresult" style="margin-top:8px;color:rgba(255,255,255,0.8)"></div>
+  </div>
+
+  <div class="card">
+    <h3>Charity partner</h3>
+    <div class="charity-row">
+      <div class="charity-card">
+        <img src="/images/eyethu.jpg" />
+        <div>
+          <strong>Eyethu Foundation</strong>
+          <p class="lead">NPO: 2024/693412/08 — supporting local education and youth programs.</p>
+          <p><a class="btn" href="/files/Eyethu_COR14.3.pdf" download>View Certificate</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+document.getElementById('donateForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const payload = {
+    name: f.get('name'),
+    email: f.get('email'),
+    phone: f.get('phone'),
+    serviceArea: f.get('serviceArea'),
+    amount: f.get('amount'),
+    method: f.get('method')
+  };
+  document.getElementById('donresult').innerText='Submitting...';
+  try {
+    const r = await fetch('/api/donate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (j && j.success) {
+      document.getElementById('donresult').innerText='Thank you — confirmation will be sent to your email if provided.';
+      alert('Thank you! A confirmation will be sent.');
+    } else {
+      document.getElementById('donresult').innerText='Error — try WhatsApp.';
+    }
+  } catch(err) {
+    document.getElementById('donresult').innerText='Network error — try again.';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "category": "Internet Access",
+    "services": [
+      { "name": "15 minutes", "price": "R6" },
+      { "name": "30 minutes", "price": "R11" },
+      { "name": "1 hour", "price": "R20" },
+      { "name": "Full day (10+ hours)", "price": "R80" }
+    ]
+  },
+  {
+    "id": 2,
+    "category": "Printing & Photocopying",
+    "services": [
+      { "name": "A4 B/W (Single)", "price": "R3" },
+      { "name": "A4 Colour (Single)", "price": "R9" },
+      { "name": "A3 Colour (Single)", "price": "R20" }
+    ]
+  },
+  {
+    "id": 3,
+    "category": "Additional Services",
+    "services": [
+      { "name": "Scanning (A4 per page)", "price": "R5" },
+      { "name": "Typing / CV (per page)", "price": "R20" },
+      { "name": "Laminating A4", "price": "R10" }
+    ]
+  },
+  {
+    "id": 4,
+    "category": "Design & Branding",
+    "services": [
+      { "name": "Logo + Basic Brand Kit", "price": "R500" },
+      { "name": "Flyer / Poster Design", "price": "R350" }
+    ]
+  },
+  {
+    "id": 5,
+    "category": "Construction",
+    "services": [
+      { "name": "Small Renovation (per m2)", "price": "Quote" },
+      { "name": "Electrical/Plumbing", "price": "Quote" },
+      { "name": "Maintenance (daily rate)", "price": "Quote" }
+    ]
+  }
+]
